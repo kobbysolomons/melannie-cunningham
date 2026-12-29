@@ -456,3 +456,105 @@ main:focus { outline: 0; }
 .paper :is(.link, .cap a):is(:hover, :focus-visible) { color: var(--ink); }
 .home .cap { font-size: 16px; }
 @media (max-width: 1023px) { .link, .cap a, .quote figcaption a { padding: 10px 0; } .home .act .link { padding: 10px 0; } }
+
+/* 13. Phones and tablets: picture, words, button, on one screen -------------------- */
+.still, .quick { display: none; }
+@media (max-width: 1023px) {
+  :root { --gap: 60px; }
+  .side { justify-content: flex-start; gap: 6px; }
+  .brand { margin-right: auto; }
+  .quick { display: block; padding: 7px 15px 8px; border: 1px solid var(--gold); color: var(--gold); font-weight: 600; font-size: 16px; line-height: 20px; text-decoration: none; }
+  html:not(.js) .quick { display: none; }
+
+  /* A film is its own still, a play button on it, and its words underneath. */
+  .film, .screen .film, .home .film {
+    display: grid; grid-template-columns: 1fr; justify-items: start; align-items: start; gap: 0; width: 100%; height: auto; min-height: 0; max-height: none;
+    aspect-ratio: auto; padding: 0; border: 0; background: none; text-align: left; overflow: visible;
+  }
+  .film .still { display: block; grid-area: 1 / 1; position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: radial-gradient(ellipse 62% 40% at 50% 104%, #302820, rgba(48, 40, 32, 0)) var(--ink); }
+  .film .still::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(9, 8, 7, .08), rgba(9, 8, 7, .34)); box-shadow: inset 0 0 0 1px rgba(210, 172, 107, .34); }
+  .still img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); }
+  .film .play, .home .film .play, .evening .play, .screen .play { grid-area: 1 / 1; place-self: center; z-index: 1; width: 64px; height: 64px; margin: 0; background: var(--gold); border-color: var(--gold); }
+  .film .play::after, .home .film .play::after { left: 25px; top: 21px; border-width: 10px 0 10px 17px; border-left-color: var(--ink); }
+  .film:hover .play { background: var(--ivory); border-color: var(--ivory); }
+  .film strong, .home .film strong { margin: 16px 0 0; font-size: 27px; line-height: 1.12; }
+  .film.playing, .screen .film.playing, .home .film.playing { display: block; position: relative; aspect-ratio: 16 / 9; height: auto; }
+
+  /* Home, in the order Russell's page uses, then her portrait. */
+  .home { display: flex; flex-direction: column; padding: 14px 24px 0; background: radial-gradient(circle 340px at 50% calc(100% - 210px), var(--light), rgba(42, 37, 32, 0)); }
+  .home .copy { order: 0; max-width: 600px; margin: 0 auto; }
+  .home .film { order: 0; margin: 0; }
+  .home .film strong, .home .film > span:last-child { grid-area: 1 / 1; z-index: 1; align-self: end; margin: 0; }
+  .home .film strong { padding: 0 14px 33px; font-size: 22px; }
+  .home .film > span:last-child { padding: 0 14px 11px; font-size: 15px; line-height: 20px; }
+  .home .film .still::after { background: linear-gradient(rgba(9, 8, 7, 0) 45%, rgba(9, 8, 7, .82)); }
+  .home .cap { display: none; }
+  .home h1 { order: 1; margin-top: 20px; font-size: clamp(38px, 10.8vw, 60px); line-height: 1; }
+  .home .para { order: 2; margin-top: 12px; line-height: 1.5; }
+  .home .act { order: 3; margin-top: 20px; display: flex; gap: 4px 16px; }
+  .home .act .cta { width: auto; padding: 17px 20px; }
+  .home .act .link { font-size: 18px; }
+  .home .when { order: 4; margin-top: 10px; color: var(--quiet); }
+  .home .face { order: 1; margin-top: 20px; }
+
+  /* Talks */
+  .over-screen { padding: 26px var(--edge) 24px; gap: 10px; }
+  .over-screen .lead { font-size: 22px; }
+  .screen .film .still { width: 100%; }
+  .screen .film strong { grid-row: 2; padding: 0 var(--edge); margin: 18px 0 0; font-size: clamp(33px, 9cqi, 56px); line-height: 1.04; letter-spacing: -.01em; }
+  .screen .film .how { display: contents; }
+  .screen .film .how > span:last-child { grid-row: 3; padding: 6px var(--edge) 0; font-size: 17px; color: var(--quiet); }
+  .screen .cap { padding: 2px var(--edge) 34px; }
+  .evening, .turned { gap: 18px; padding-block: 0 48px; }
+  .screen + .evening { padding-top: 48px; }
+  .evening .film, .turned > .film { order: -1; margin-inline: calc(-1 * var(--edge)); width: calc(100% + 2 * var(--edge)); border: 0; }
+  .evening .film > strong, .evening .film > span:not(.still, .play) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+  .evening .title { font-size: clamp(33px, 9cqi, 56px); }
+  .evening .note { margin-top: 6px; }
+  .evening .cap { margin-top: 0; }
+
+  /* Tighter openings, so the next thing is always in sight */
+  .opening { padding-block: 34px 52px; }
+  .opening.screen { padding: 0; }
+  .still img[src*="3uLIzXWh2gE"] { transform: translateX(-14%) scale(1.3); transform-origin: 50% 25%; }
+  .key { gap: 26px; padding-bottom: 48px; }
+  .key h1 { margin-top: 10px; font-size: 20cqi; }
+  .step { padding-block: 48px; }
+  .hers { padding-top: 0; }
+  .hers .face { height: 92vw; }
+  .hers .face img { width: 116%; margin-left: -14%; }
+  .hers .lead { margin-top: 16px; }
+  .life > div { padding: 30px 0; gap: 10px; }
+  .queen .film strong { font-size: 22px; }
+  .queen .film { margin-top: 24px; }
+  .queen .cap { text-align: left; margin-top: 2px; }
+  .queen .measure { margin-top: 20px; }
+  .ask-u { padding-top: 26px; }
+  .ask-u h1 { font-size: 23cqi; }
+  .ask-u .face { width: min(74cqi, 420px); margin-top: -4cqi; }
+  .link, .cap a, .quote figcaption a { text-wrap: balance; }
+  .quote figcaption { font-size: 16px; }
+  .cta { padding-block: 18px; }
+
+  /* Review fixes: the button clears Safari's bar, the play button clears her face */
+  .home { padding-top: 8px; }
+  .home h1 { margin-top: 14px; }
+  .home .para { margin-top: 8px; font-size: 17px; line-height: 1.42; text-wrap: wrap; }
+  .home .act { margin-top: 14px; }
+  .home .act .cta { padding-block: 14px; }
+  .screen .film .play { place-self: end center; width: 56px; height: 56px; margin: 0 0 12px; }
+  .screen .film .play::after { left: 21px; top: 17px; }
+  .screen .film .still img { transform: scale(1.07); filter: grayscale(1) brightness(1.4) contrast(1.02); }
+  .screen .film .still::after { background: none; }
+  .ask-u h1 { font-size: 19cqi; }
+  .ask-u h1 span { display: inline; }
+  .ask-u h1 .gold { padding-left: 0; }
+  .ask-u .face { width: min(64cqi, 420px); margin-top: 12px; }
+  .key { padding-bottom: 20px; }
+  .card .note .link::after { display: none; }
+
+  /* Room for Safari's floating bar */
+  .foot { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .menu { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 359px) { .quick { display: none; } }
