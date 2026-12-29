@@ -459,10 +459,14 @@ main:focus { outline: 0; }
 
 /* 13. Phones and tablets: picture, words, button, on one screen -------------------- */
 .still, .quick { display: none; }
+.words { display: contents; }
+h1, h2, h3 { overflow-wrap: break-word; }
 @media (max-width: 1023px) {
   :root { --gap: 60px; }
   .side { justify-content: flex-start; gap: 6px; }
   .brand { margin-right: auto; }
+  .quick { position: relative; }
+  .quick::after { content: ""; position: absolute; inset: -7px 0; } /* a 48px target behind a slim button */
   .quick { display: block; padding: 7px 15px 8px; border: 1px solid var(--gold); color: var(--gold); font-weight: 600; font-size: 16px; line-height: 20px; text-decoration: none; }
   html:not(.js) .quick { display: none; }
 
@@ -484,9 +488,9 @@ main:focus { outline: 0; }
   .home { display: flex; flex-direction: column; padding: 14px 24px 0; background: radial-gradient(circle 340px at 50% calc(100% - 210px), var(--light), rgba(42, 37, 32, 0)); }
   .home .copy { order: 0; max-width: 600px; margin: 0 auto; }
   .home .film { order: 0; margin: 0; }
-  .home .film strong, .home .film > span:last-child { grid-area: 1 / 1; z-index: 1; align-self: end; margin: 0; }
-  .home .film strong { padding: 0 14px 33px; font-size: 22px; }
-  .home .film > span:last-child { padding: 0 14px 11px; font-size: 15px; line-height: 20px; }
+  .home .film .words { display: block; grid-area: 1 / 1; z-index: 1; align-self: end; padding: 0 14px 11px; font-size: 15px; line-height: 20px; }
+  .home .film .words > * { display: block; }
+  .home .film strong { margin: 0 0 3px; font-size: 22px; line-height: 1.12; }
   .home .film .still::after { background: linear-gradient(rgba(9, 8, 7, 0) 45%, rgba(9, 8, 7, .82)); }
   .home .cap { display: none; }
   .home h1 { order: 1; margin-top: 20px; font-size: clamp(38px, 10.8vw, 60px); line-height: 1; }
@@ -552,9 +556,12 @@ main:focus { outline: 0; }
   .ask-u .face { width: min(64cqi, 420px); margin-top: 12px; }
   .key { padding-bottom: 20px; }
   .card .note .link::after { display: none; }
+  .card .note .link { overflow-wrap: anywhere; }
 
   /* Room for Safari's floating bar */
   .foot { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
   .menu { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 359px) { .quick { display: none; } }
+@media (min-width: 600px) and (max-width: 1023px) { .card .cta { display: inline-block; } }
+@media (max-width: 359px) { .home .film .play { width: 46px; height: 46px; margin-bottom: 62px; } .home .film .play::after { left: 18px; top: 15px; border-width: 7px 0 7px 12px; } }
