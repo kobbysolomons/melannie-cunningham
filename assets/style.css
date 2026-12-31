@@ -124,6 +124,16 @@ a { color: inherit; }
   html:not(.js) .toggle { display: none; }
 }
 
+/* Her social accounts: small gold icons at the foot of the side column, and in the footer on phones */
+.social { display: flex; margin-left: -13px; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--gold); opacity: .85; transition: opacity .2s, color .2s; }
+.social a:hover, .social a:focus-visible { opacity: 1; color: var(--ivory); }
+.social svg { display: block; width: 18px; height: 18px; }
+.foot .social { margin-bottom: 6px; }
+@media (max-width: 1023px) { .side .social { display: none; } }
+@media (min-width: 1024px) { .side .social { margin-top: auto; margin-bottom: 2px; padding-top: 4px; } .side .demo { margin-top: 0; padding-top: 0; } }
+@media (min-width: 1024px) and (max-height: 800px) { .side .social { padding-top: 2px; } .social a { height: 30px; } }
+
 /* 4. Shared pieces ------------------------------------------------------ */
 main { container-type: inline-size; min-width: 0; }
 .scene { padding: var(--gap) var(--edge); }
@@ -428,7 +438,7 @@ main:focus { outline: 0; }
 .home .copy { reading-flow: flex-visual; }
 @media (max-width: 1023px) { .key { align-content: start; min-height: 0; padding-bottom: 64px; } .built { min-height: 0; } }
 @media (min-width: 480px) and (max-width: 1023px) { .home .face img { -webkit-mask-image: linear-gradient(to left, transparent, #000 16%); mask-image: linear-gradient(to left, transparent, #000 16%); } }
-@media (min-width: 1024px) and (max-height: 690px) { .menu li { font-size: 16.5px; line-height: 24px; } }
+@media (min-width: 1024px) and (max-height: 690px) { .menu li { font-size: 16.5px; line-height: 24px; } .side { padding-block: 16px 12px; } .menu { gap: 9px; } .brand::after { margin-block: 10px 12px; } }
 .menu a small { margin-right: auto; color: var(--gold); }
 .soon > .gold { margin-bottom: 14px; font: 500 clamp(24px, 2.5cqi, 34px)/1.2 var(--serif); }
 .step .plan { max-width: none; margin-left: 0; display: grid; grid-template-columns: 4fr 7fr; gap: 28px 6cqi; align-items: start; }
